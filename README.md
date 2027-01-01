@@ -3,6 +3,28 @@
 매일의 작은 배움을 기록하고, 잔디와 레벨 시스템으로 성장 과정을 한눈에 확인할 수 있는 **단일 파일 기반 학습 기록 웹 애플리케이션**입니다.
 
 ---
+<table>
+  <tr>
+    <td><img width="450" src="https://github.com/user-attachments/assets/9384e00b-2623-4570-bd87-3b2ca28229be" /></td>
+    <td><img width="450" src="https://github.com/user-attachments/assets/86597e5e-94cd-4615-9f36-4350d31a79c3" /></td>
+  </tr>
+  <tr>
+    <td><img width="450" src="https://github.com/user-attachments/assets/cc4a5ae9-5487-4839-9693-ff13631988d4" /></td>
+    <td><img width="450" src="https://github.com/user-attachments/assets/74d5242f-7c24-4d88-844e-f9f72079af6c" /></td>
+  </tr>
+
+  <tr>
+    <td><img width="450" src="https://github.com/user-attachments/assets/e7297346-32ac-4ebd-9423-cdc31e39f338" /></td>
+    <td><img width="450" src="https://github.com/user-attachments/assets/98e1c0cd-5145-4ce7-a746-a94fa1cf2d37" /></td>
+  </tr>
+  <tr>
+    <td><img width="450" src="https://github.com/user-attachments/assets/3c3aa33a-a550-4384-8d9b-daed4dd967bc" /></td>
+    <td><img width="450" src="https://github.com/user-attachments/assets/d985e3ad-9170-4b6c-ba03-c486beb21862" /></td>
+  </tr>
+  <tr>
+    <td><img width="450" src="https://github.com/user-attachments/assets/f33e0af0-3011-4a0a-b5ef-72162d5bea71" /></td>
+  </tr>
+</table>
 
 ## 주요 기능
 
@@ -60,7 +82,9 @@
   "goal": "내일의 학습 목표",
   "createdAt": 1735750000000
 }
+```
 
+```
 my-study-garden.html
 ├── <style>        그린 컬러 시스템(라이트/다크 CSS Variables), 별점(노란색 계열), 레이아웃·반응형·모달·차트 스타일
 ├── <header>       브랜드 로고(SVG), 테마 전환, JSON 백업/복원, 5개 탭 네비게이션
@@ -72,7 +96,7 @@ my-study-garden.html
 │   └── #page-archive     전체 기록 필터링 및 관리
 ├── Modals         #todoModal, #studyModal(별점 UI), #detailModal(별점 표시)
 └── <script>       SVG 아이콘 팩토리, 별점 렌더링, 테마 전환, localStorage CRUD, 통계/스트릭 계산, 타이머 제어
-```[cite: 5]
+```
 
 ## Font & License
 - 본 프로젝트는 Google Fonts의 **[Gowun Dodum](https://fonts.google.com/specimen/Gowun+Dodum)** 폰트를 사용합니다.
