@@ -1,0 +1,1645 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🌱 My Study Garden</title>
+  <style>
+    /* ===== 기본 컬러 변수 (연한 초록 & 파스텔톤 정원 테마) ===== */
+    :root {
+      --bg: #f3f9f2;
+      --card-bg: #ffffff;
+      --text-main: #233326;
+      --text-sub: #5b705f;
+      --border: #dcebd9;
+      --accent: #4caf68;
+      --accent-dark: #2e7d47;
+      --accent-soft: #e6f4e8;
+      --danger: #e05a5a;
+      --danger-soft: #fdecec;
+      --warning: #f5a623;
+      --shadow: 0 6px 18px rgba(46, 125, 71, 0.08);
+      --radius: 16px;
+
+      /* 학습 잔디 색상 (시간 기준) */
+      --grass-0: #ebedf0;
+      --grass-1: #c6e8c8;
+      --grass-2: #7bc986;
+      --grass-3: #3fa357;
+      --grass-4: #1f6b34;
+
+      /* 분야별 막대그래프 색상 */
+      --cat-sw: #66bb6a;
+      --cat-prog: #42a5f5;
+      --cat-ai: #ab47bc;
+      --cat-etc: #ffa726;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Apple SD Gothic Neo', 'Malgun Gothic', 'Noto Sans KR', sans-serif;
+      background: linear-gradient(180deg, #eef7ed 0%, #f8fcf7 100%);
+      color: var(--text-main);
+      line-height: 1.5;
+      min-height: 100vh;
+      padding: 28px 16px 60px;
+    }
+
+    .container {
+      max-width: 1000px;
+      margin: 0 auto;
+    }
+
+    /* ===== 헤더 ===== */
+    header {
+      text-align: center;
+      margin-bottom: 24px;
+    }
+
+    header h1 {
+      font-size: 2rem;
+      color: var(--accent-dark);
+      margin-bottom: 6px;
+      letter-spacing: -0.5px;
+    }
+
+    header p {
+      color: var(--text-sub);
+      font-size: 1rem;
+    }
+
+    /* ===== 카드 공통 스타일 ===== */
+    .card {
+      background: var(--card-bg);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: 22px 24px;
+      margin-bottom: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .card-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 16px;
+    }
+
+    .card-title {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--text-main);
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    /* ===== 버튼 스타일 ===== */
+    button, .btn-label {
+      font-family: inherit;
+      font-size: 0.9rem;
+      font-weight: 600;
+      border: none;
+      border-radius: 10px;
+      padding: 8px 14px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 5px;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+    .btn-primary:hover {
+      background: var(--accent-dark);
+    }
+
+    .btn-secondary {
+      background: var(--accent-soft);
+      color: var(--accent-dark);
+    }
+    .btn-secondary:hover {
+      background: #d5ebd8;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+    .btn-danger:hover {
+      background: #fad6d6;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 0.82rem;
+      border-radius: 8px;
+    }
+
+    /* ===== 성장 레벨 배너 ===== */
+    .growth-banner {
+      display: flex;
+      align-items: center;
+      gap: 18px;
+      background: linear-gradient(135deg, #f2fbf3 0%, #e4f5e6 100%);
+      border: 1px solid #cce7d0;
+      border-radius: 14px;
+      padding: 18px 20px;
+      margin-bottom: 18px;
+    }
+
+    .level-emoji {
+      font-size: 3rem;
+      width: 72px;
+      height: 72px;
+      background: #fff;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 4px 10px rgba(46, 125, 71, 0.12);
+      flex-shrink: 0;
+    }
+
+    .level-info {
+      flex: 1;
+      min-width: 200px;
+    }
+
+    .level-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-bottom: 8px;
+    }
+
+    .level-name {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+    }
+
+    .level-xp {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-sub);
+    }
+
+    .progress-bar-bg {
+      width: 100%;
+      height: 12px;
+      background: #d5e8d7;
+      border-radius: 999px;
+      overflow: hidden;
+      margin-bottom: 6px;
+    }
+
+    .progress-bar-fill {
+      height: 100%;
+      background: linear-gradient(90deg, #66bb6a, #2e7d47);
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.4s ease;
+    }
+
+    .level-desc {
+      font-size: 0.85rem;
+      color: var(--text-sub);
+    }
+
+    .level-complete {
+      color: var(--accent-dark);
+      font-weight: 700;
+    }
+
+    /* ===== 통계 그리드 ===== */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(5, 1fr);
+      gap: 12px;
+      margin-bottom: 20px;
+    }
+
+    .stat-box {
+      background: #f8fcf7;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 10px;
+      text-align: center;
+    }
+
+    .stat-value {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .stat-label {
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    /* ===== 분야별 막대그래프 ===== */
+    .chart-box {
+      background: #fafdfa;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px;
+    }
+
+    .chart-title {
+      font-size: 0.92rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      color: var(--text-main);
+    }
+
+    .bar-row {
+      display: grid;
+      grid-template-columns: 100px 1fr 78px;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 10px;
+      font-size: 0.88rem;
+    }
+
+    .bar-row:last-child {
+      margin-bottom: 0;
+    }
+
+    .bar-track {
+      height: 14px;
+      background: #eaf1ea;
+      border-radius: 999px;
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      width: 0%;
+      transition: width 0.35s ease;
+    }
+
+    .bar-time {
+      text-align: right;
+      color: var(--text-sub);
+      font-weight: 600;
+      font-size: 0.82rem;
+    }
+
+    /* ===== 학습 캘린더 (잔디) ===== */
+    .calendar-controls {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .calendar-month-label {
+      font-size: 1rem;
+      font-weight: 700;
+      min-width: 110px;
+      text-align: center;
+    }
+
+    .calendar-weekdays {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--text-sub);
+      margin-bottom: 6px;
+      font-weight: 600;
+    }
+
+    .calendar-grid {
+      display: grid;
+      grid-template-columns: repeat(7, 1fr);
+      gap: 6px;
+    }
+
+    .cal-cell {
+      aspect-ratio: 1 / 0.85;
+      border-radius: 10px;
+      background: var(--grass-0);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      position: relative;
+      border: 2px solid transparent;
+      transition: transform 0.12s ease, border-color 0.12s ease;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: #4a594c;
+    }
+
+    .cal-cell:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent-dark);
+    }
+
+    .cal-cell.empty {
+      background: transparent;
+      cursor: default;
+    }
+    .cal-cell.empty:hover {
+      transform: none;
+      border-color: transparent;
+    }
+
+    .cal-cell.level-0 { background: var(--grass-0); color: #5b665d; }
+    .cal-cell.level-1 { background: var(--grass-1); color: #204926; }
+    .cal-cell.level-2 { background: var(--grass-2); color: #163b1c; }
+    .cal-cell.level-3 { background: var(--grass-3); color: #ffffff; }
+    .cal-cell.level-4 { background: var(--grass-4); color: #ffffff; }
+
+    .cal-cell.today {
+      outline: 2px dashed var(--accent-dark);
+      outline-offset: -4px;
+    }
+
+    .cal-cell.selected {
+      border-color: #1f4d2b;
+      box-shadow: 0 0 0 2px rgba(46, 125, 71, 0.25);
+    }
+
+    .cal-min {
+      font-size: 0.68rem;
+      font-weight: 500;
+      opacity: 0.9;
+      margin-top: 2px;
+    }
+
+    .calendar-legend {
+      display: flex;
+      align-items: center;
+      justify-content: flex-end;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-top: 12px;
+      font-size: 0.78rem;
+      color: var(--text-sub);
+    }
+
+    .legend-item {
+      display: flex;
+      align-items: center;
+      gap: 4px;
+    }
+
+    .legend-color {
+      width: 14px;
+      height: 14px;
+      border-radius: 4px;
+      display: inline-block;
+    }
+
+    /* ===== 캘린더 선택 날짜 기록 박스 ===== */
+    .selected-date-panel {
+      margin-top: 14px;
+      padding: 14px 16px;
+      background: #f5faf5;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+    }
+
+    .selected-date-panel h4 {
+      font-size: 0.95rem;
+      margin-bottom: 8px;
+      color: var(--accent-dark);
+    }
+
+    .selected-date-item {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 8px 12px;
+      margin-bottom: 6px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      font-size: 0.88rem;
+      cursor: pointer;
+    }
+    .selected-date-item:hover {
+      border-color: var(--accent);
+    }
+
+    /* ===== 입력 폼 ===== */
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 14px;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+    }
+
+    .form-group.full {
+      grid-column: 1 / -1;
+    }
+
+    label {
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .required {
+      color: var(--danger);
+      margin-left: 2px;
+    }
+
+    input[type="text"],
+    input[type="date"],
+    input[type="number"],
+    select,
+    textarea {
+      font-family: inherit;
+      font-size: 0.92rem;
+      padding: 10px 12px;
+      border: 1px solid #cce0cb;
+      border-radius: 10px;
+      background: #fcfefc;
+      color: var(--text-main);
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    input:focus, select:focus, textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(76, 175, 104, 0.15);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    /* 이해도 버튼 (1~5) */
+    .rating-group {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .rating-btn {
+      width: 44px;
+      height: 38px;
+      border-radius: 10px;
+      border: 1px solid #cce0cb;
+      background: #f8fcf7;
+      color: var(--text-main);
+      font-weight: 700;
+      cursor: pointer;
+    }
+
+    .rating-btn.active {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+
+    .form-actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 16px;
+      flex-wrap: wrap;
+      align-items: center;
+    }
+
+    .edit-badge {
+      display: none;
+      background: #fff4dd;
+      color: #a46400;
+      padding: 4px 10px;
+      border-radius: 999px;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    /* ===== 필터 바 ===== */
+    .filter-bar {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      margin-bottom: 14px;
+      align-items: center;
+    }
+
+    .filter-bar input,
+    .filter-bar select {
+      padding: 8px 10px;
+      font-size: 0.88rem;
+    }
+
+    /* ===== 학습 기록 목록 ===== */
+    .record-list {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .record-item {
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      background: #fcfefc;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      cursor: pointer;
+      transition: border-color 0.15s ease, transform 0.12s ease;
+    }
+
+    .record-item:hover {
+      border-color: var(--accent);
+      transform: translateY(-1px);
+    }
+
+    .record-main {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .record-meta {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 4px;
+      font-size: 0.82rem;
+      color: var(--text-sub);
+    }
+
+    .badge {
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+      font-weight: 700;
+      color: #fff;
+    }
+
+    .badge-sw { background: var(--cat-sw); }
+    .badge-prog { background: var(--cat-prog); }
+    .badge-ai { background: var(--cat-ai); }
+    .badge-etc { background: var(--cat-etc); }
+
+    .record-topic {
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      word-break: break-word;
+    }
+
+    .record-actions {
+      display: flex;
+      gap: 6px;
+      flex-shrink: 0;
+    }
+
+    .empty-state {
+      text-align: center;
+      padding: 30px 16px;
+      color: var(--text-sub);
+      font-size: 0.92rem;
+      background: #f8fcf7;
+      border: 1px dashed var(--border);
+      border-radius: 12px;
+    }
+
+    /* ===== 백업 / 복원 영역 ===== */
+    .backup-actions {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    /* ===== 모달 (상세 보기) ===== */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(20, 38, 24, 0.45);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 16px;
+      z-index: 1000;
+    }
+
+    .modal-backdrop.open {
+      display: flex;
+    }
+
+    .modal {
+      background: #fff;
+      width: 100%;
+      max-width: 560px;
+      border-radius: 16px;
+      padding: 24px;
+      box-shadow: 0 12px 32px rgba(0, 0, 0, 0.18);
+      max-height: 90vh;
+      overflow-y: auto;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+
+    .modal-title {
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    .detail-row {
+      margin-bottom: 12px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid #eef5ed;
+    }
+
+    .detail-row:last-child {
+      border-bottom: none;
+      margin-bottom: 0;
+    }
+
+    .detail-label {
+      font-size: 0.8rem;
+      font-weight: 700;
+      color: var(--accent-dark);
+      margin-bottom: 4px;
+    }
+
+    .detail-content {
+      font-size: 0.94rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      color: var(--text-main);
+    }
+
+    /* ===== 토스트 알림 ===== */
+    .toast {
+      position: fixed;
+      bottom: 24px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #23492c;
+      color: #fff;
+      padding: 12px 20px;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.25s ease, transform 0.25s ease;
+      z-index: 1100;
+      text-align: center;
+      max-width: 90vw;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+
+    /* ===== 반응형 ===== */
+    @media (max-width: 760px) {
+      .stats-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+      .form-grid {
+        grid-template-columns: 1fr;
+      }
+      .record-item {
+        flex-direction: column;
+        align-items: flex-start;
+      }
+      .growth-banner {
+        flex-direction: column;
+        text-align: center;
+      }
+      .level-top {
+        justify-content: center;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <!-- ===== 제목 & 부제 ===== -->
+    <header>
+      <h1>🌱 My Study Garden</h1>
+      <p>매일의 작은 배움으로 나만의 정원을 키워보세요.</p>
+    </header>
+
+    <!-- ===== 1. 성장 대시보드 카드 ===== -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📊 성장 대시보드</h2>
+        <div class="backup-actions">
+          <button type="button" class="btn-secondary btn-sm" id="exportBtn">💾 JSON 백업</button>
+          <label for="importFile" class="btn-label btn-secondary btn-sm">📂 JSON 복원</label>
+          <input type="file" id="importFile" accept=".json,application/json" style="display:none;" />
+        </div>
+      </div>
+
+      <!-- 학습 성장 시스템 (레벨 & XP) -->
+      <div class="growth-banner">
+        <div class="level-emoji" id="levelEmoji">🌱</div>
+        <div class="level-info">
+          <div class="level-top">
+            <span class="level-name" id="levelName">Lv.1 씨앗</span>
+            <span class="level-xp" id="levelXp">0 XP</span>
+          </div>
+          <div class="progress-bar-bg">
+            <div class="progress-bar-fill" id="levelProgressBar"></div>
+          </div>
+          <div class="level-desc" id="levelDesc">다음 레벨(Lv.2 새싹)까지 50 XP 남았어요.</div>
+        </div>
+      </div>
+
+      <!-- 핵심 통계 5종 -->
+      <div class="stats-grid">
+        <div class="stat-box">
+          <div class="stat-value" id="statDays">0일</div>
+          <div class="stat-label">누적 학습일</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statTime">0분</div>
+          <div class="stat-label">누적 학습시간</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statCurrentStreak">0일</div>
+          <div class="stat-label">현재 연속 학습일</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statLongestStreak">0일</div>
+          <div class="stat-label">최장 연속 학습일</div>
+        </div>
+        <div class="stat-box">
+          <div class="stat-value" id="statCount">0개</div>
+          <div class="stat-label">전체 학습 기록 수</div>
+        </div>
+      </div>
+
+      <!-- 분야별 누적 학습시간 막대그래프 -->
+      <div class="chart-box">
+        <div class="chart-title">학습 분야별 누적 학습시간</div>
+        <div id="categoryChart"></div>
+      </div>
+    </section>
+
+    <!-- ===== 2. 학습 캘린더 (학습 잔디) 카드 ===== -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">🌿 학습 캘린더 (학습 잔디)</h2>
+        <div class="calendar-controls">
+          <button type="button" class="btn-secondary btn-sm" id="prevMonthBtn">◀ 이전 달</button>
+          <span class="calendar-month-label" id="calendarMonthLabel"></span>
+          <button type="button" class="btn-secondary btn-sm" id="nextMonthBtn">다음 달 ▶</button>
+        </div>
+      </div>
+
+      <div class="calendar-weekdays">
+        <div>일</div><div>월</div><div>화</div><div>수</div><div>목</div><div>금</div><div>토</div>
+      </div>
+      <div class="calendar-grid" id="calendarGrid"></div>
+
+      <div class="calendar-legend">
+        <span>학습시간:</span>
+        <span class="legend-item"><span class="legend-color" style="background:var(--grass-0)"></span>없음</span>
+        <span class="legend-item"><span class="legend-color" style="background:var(--grass-1)"></span>1~30분</span>
+        <span class="legend-item"><span class="legend-color" style="background:var(--grass-2)"></span>31~60분</span>
+        <span class="legend-item"><span class="legend-color" style="background:var(--grass-3)"></span>61~120분</span>
+        <span class="legend-item"><span class="legend-color" style="background:var(--grass-4)"></span>121분+</span>
+      </div>
+
+      <!-- 클릭한 날짜의 기록 미리보기 -->
+      <div class="selected-date-panel" id="selectedDatePanel" style="display:none;"></div>
+    </section>
+
+    <!-- ===== 3. 학습 기록 입력 카드 ===== -->
+    <section class="card" id="formCard">
+      <div class="card-header">
+        <h2 class="card-title">✍️ 학습 기록 입력</h2>
+        <span class="edit-badge" id="editBadge">수정 모드</span>
+      </div>
+
+      <form id="studyForm" novalidate>
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="inputDate">날짜 <span class="required">*</span></label>
+            <input type="date" id="inputDate" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputCategory">학습 분야 <span class="required">*</span></label>
+            <select id="inputCategory" required>
+              <option value="sw 기초">sw 기초</option>
+              <option value="프로그래밍">프로그래밍</option>
+              <option value="인공지능(AI)">인공지능(AI)</option>
+              <option value="기타">기타</option>
+            </select>
+          </div>
+
+          <div class="form-group">
+            <label for="inputTopic">오늘의 학습 주제 <span class="required">*</span></label>
+            <input type="text" id="inputTopic" placeholder="예: JavaScript 비동기 처리 이해" required />
+          </div>
+
+          <div class="form-group">
+            <label for="inputTime">오늘의 학습시간 (분 단위) <span class="required">*</span></label>
+            <input type="number" id="inputTime" min="1" step="1" placeholder="예: 60" required />
+          </div>
+
+          <div class="form-group full">
+            <label for="inputLearned">오늘 새롭게 배운 내용 <span class="required">*</span></label>
+            <textarea id="inputLearned" placeholder="오늘 배운 핵심 개념이나 실습 내용을 기록해 보세요." required></textarea>
+          </div>
+
+          <div class="form-group full">
+            <label for="inputDifficult">어려웠던 점 또는 궁금한 점</label>
+            <textarea id="inputDifficult" placeholder="막혔던 부분이나 더 찾아보고 싶은 내용을 적어 보세요."></textarea>
+          </div>
+
+          <div class="form-group">
+            <label>오늘의 학습 이해도 (1~5) <span class="required">*</span></label>
+            <div class="rating-group" id="ratingGroup">
+              <button type="button" class="rating-btn" data-val="1">1</button>
+              <button type="button" class="rating-btn" data-val="2">2</button>
+              <button type="button" class="rating-btn active" data-val="3">3</button>
+              <button type="button" class="rating-btn" data-val="4">4</button>
+              <button type="button" class="rating-btn" data-val="5">5</button>
+            </div>
+            <input type="hidden" id="inputRating" value="3" />
+          </div>
+
+          <div class="form-group">
+            <label for="inputGoal">내일의 학습 목표</label>
+            <input type="text" id="inputGoal" placeholder="예: 연습 문제 3개 풀어보기" />
+          </div>
+        </div>
+
+        <div class="form-actions">
+          <button type="submit" class="btn-primary" id="submitBtn">🌱 학습 기록 저장</button>
+          <button type="button" class="btn-secondary" id="cancelEditBtn" style="display:none;">취소</button>
+        </div>
+      </form>
+    </section>
+
+    <!-- ===== 4. 학습 기록 목록 카드 ===== -->
+    <section class="card">
+      <div class="card-header">
+        <h2 class="card-title">📚 학습 기록 목록</h2>
+      </div>
+
+      <div class="filter-bar">
+        <input type="date" id="filterDate" title="날짜별 검색" />
+        <select id="filterCategory" title="학습 분야별 필터">
+          <option value="all">전체 분야</option>
+          <option value="sw 기초">sw 기초</option>
+          <option value="프로그래밍">프로그래밍</option>
+          <option value="인공지능(AI)">인공지능(AI)</option>
+          <option value="기타">기타</option>
+        </select>
+        <button type="button" class="btn-secondary btn-sm" id="resetFilterBtn">필터 초기화</button>
+      </div>
+
+      <div class="record-list" id="recordList"></div>
+    </section>
+  </div>
+
+  <!-- ===== 상세 내용 모달 ===== -->
+  <div class="modal-backdrop" id="detailModal">
+    <div class="modal">
+      <div class="modal-header">
+        <div>
+          <div class="modal-title" id="modalTopic"></div>
+          <div style="font-size:0.84rem; color:var(--text-sub); margin-top:4px;" id="modalMeta"></div>
+        </div>
+        <button type="button" class="btn-secondary btn-sm" id="closeModalBtn">닫기</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- ===== 알림 토스트 ===== -->
+  <div class="toast" id="toast"></div>
+
+  <script>
+    // ===== 상수 및 전역 상태 =====
+    const STORAGE_KEY = 'my_study_garden';
+    const CATEGORIES = ['sw 기초', '프로그래밍', '인공지능(AI)', '기타'];
+    const CATEGORY_COLORS = {
+      'sw 기초': 'var(--cat-sw)',
+      '프로그래밍': 'var(--cat-prog)',
+      '인공지능(AI)': 'var(--cat-ai)',
+      '기타': 'var(--cat-etc)'
+    };
+    const CATEGORY_BADGES = {
+      'sw 기초': 'badge-sw',
+      '프로그래밍': 'badge-prog',
+      '인공지능(AI)': 'badge-ai',
+      '기타': 'badge-etc'
+    };
+
+    // 레벨 단계 정의 (하루 기록당 10 XP, 하루 최대 1회)
+    const LEVELS = [
+      { level: 1, name: '씨앗', emoji: '🌱', min: 0, max: 40 },
+      { level: 2, name: '새싹', emoji: '🌿', min: 50, max: 90 },
+      { level: 3, name: '어린잎', emoji: '🍀', min: 100, max: 140 },
+      { level: 4, name: '작은 나무', emoji: '🌳', min: 150, max: 190 },
+      { level: 5, name: '성장하는 나무', emoji: '🌲', min: 200, max: Infinity }
+    ];
+
+    const CHEER_MESSAGES = [
+      '오늘도 정원에 멋진 배움의 물을 주었어요! 🌱',
+      '꾸준한 한 걸음이 큰 나무를 만듭니다. 응원해요! 🌿',
+      '훌륭해요! 오늘의 기록이 내일의 실력이 됩니다. ✨',
+      '잘 해내셨어요! 작은 배움이 차곡차곡 쌓이고 있어요. 🍀'
+    ];
+
+    let records = [];
+    let editingId = null;
+    let currentYear = new Date().getFullYear();
+    let currentMonth = new Date().getMonth(); // 0 ~ 11
+    let selectedCalDate = null;
+    let toastTimer = null;
+
+    // ===== 유틸리티 함수 =====
+    // 오늘 날짜를 YYYY-MM-DD 형식으로 반환
+    function getTodayString() {
+      const now = new Date();
+      const y = now.getFullYear();
+      const m = String(now.getMonth() + 1).padStart(2, '0');
+      const d = String(now.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // YYYY-MM-DD 문자열을 Date 객체(로컬 자정)로 변환
+    function parseDate(dateStr) {
+      const [y, m, d] = dateStr.split('-').map(Number);
+      return new Date(y, m - 1, d);
+    }
+
+    // Date 객체를 YYYY-MM-DD 문자열로 변환
+    function formatDateObj(dateObj) {
+      const y = dateObj.getFullYear();
+      const m = String(dateObj.getMonth() + 1).padStart(2, '0');
+      const d = String(dateObj.getDate()).padStart(2, '0');
+      return `${y}-${m}-${d}`;
+    }
+
+    // 분 단위를 "X시간 Y분" 형태로 보기 좋게 변환
+    function formatMinutes(totalMinutes) {
+      if (totalMinutes < 60) return `${totalMinutes}분`;
+      const h = Math.floor(totalMinutes / 60);
+      const m = totalMinutes % 60;
+      return m === 0 ? `${h}시간` : `${h}시간 ${m}분`;
+    }
+
+    // HTML 특수문자 이스케이프 (XSS 방지)
+    function escapeHtml(str) {
+      return String(str)
+        .replace(/&/g, '&amp;')
+        .replace(/</g, '&lt;')
+        .replace(/>/g, '&gt;')
+        .replace(/"/g, '&quot;')
+        .replace(/'/g, '&#039;');
+    }
+
+    // 하단 토스트 메시지 출력
+    function showToast(msg) {
+      const toast = document.getElementById('toast');
+      toast.textContent = msg;
+      toast.classList.add('show');
+      clearTimeout(toastTimer);
+      toastTimer = setTimeout(() => {
+        toast.classList.remove('show');
+      }, 2800);
+    }
+
+    // ===== localStorage 저장 / 불러오기 =====
+    function loadRecords() {
+      try {
+        const raw = localStorage.getItem(STORAGE_KEY);
+        if (!raw) {
+          records = [];
+          return;
+        }
+        const parsed = JSON.parse(raw);
+        records = Array.isArray(parsed) ? parsed : [];
+      } catch (e) {
+        records = [];
+      }
+    }
+
+    function saveRecords() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(records));
+    }
+
+    // ===== 통계 및 연속 학습일 계산 =====
+    function calculateStats() {
+      const dateMinutesMap = {};
+      const categoryMinutes = {
+        'sw 기초': 0,
+        '프로그래밍': 0,
+        '인공지능(AI)': 0,
+        '기타': 0
+      };
+      let totalTime = 0;
+
+      records.forEach(rec => {
+        dateMinutesMap[rec.date] = (dateMinutesMap[rec.date] || 0) + rec.time;
+        if (categoryMinutes[rec.category] !== undefined) {
+          categoryMinutes[rec.category] += rec.time;
+        } else {
+          categoryMinutes['기타'] += rec.time;
+        }
+        totalTime += rec.time;
+      });
+
+      const uniqueDates = Object.keys(dateMinutesMap).sort(); // 오름차순
+      const studyDays = uniqueDates.length;
+      const xp = studyDays * 10;
+
+      // 최장 연속 학습일 계산
+      let longestStreak = 0;
+      let tempStreak = 0;
+      for (let i = 0; i < uniqueDates.length; i++) {
+        if (i === 0) {
+          tempStreak = 1;
+        } else {
+          const prev = parseDate(uniqueDates[i - 1]);
+          const curr = parseDate(uniqueDates[i]);
+          const diffDays = Math.round((curr - prev) / (1000 * 60 * 60 * 24));
+          tempStreak = diffDays === 1 ? tempStreak + 1 : 1;
+        }
+        if (tempStreak > longestStreak) longestStreak = tempStreak;
+      }
+
+      // 현재 연속 학습일 계산 (오늘 또는 어제부터 이어지는 경우 인정)
+      let currentStreak = 0;
+      const dateSet = new Set(uniqueDates);
+      const today = parseDate(getTodayString());
+      const yesterday = new Date(today);
+      yesterday.setDate(today.getDate() - 1);
+
+      let cursor = null;
+      if (dateSet.has(formatDateObj(today))) {
+        cursor = new Date(today);
+      } else if (dateSet.has(formatDateObj(yesterday))) {
+        cursor = new Date(yesterday);
+      }
+
+      while (cursor && dateSet.has(formatDateObj(cursor))) {
+        currentStreak++;
+        cursor.setDate(cursor.getDate() - 1);
+      }
+
+      return {
+        dateMinutesMap,
+        categoryMinutes,
+        studyDays,
+        totalTime,
+        currentStreak,
+        longestStreak,
+        totalCount: records.length,
+        xp
+      };
+    }
+
+    // ===== 대시보드 렌더링 =====
+    function renderDashboard(stats) {
+      // 레벨 계산
+      const xp = stats.xp;
+      let currentLevel = LEVELS[0];
+      for (const lv of LEVELS) {
+        if (xp >= lv.min) currentLevel = lv;
+      }
+
+      document.getElementById('levelEmoji').textContent = currentLevel.emoji;
+      document.getElementById('levelName').textContent = `Lv.${currentLevel.level} ${currentLevel.name}`;
+      document.getElementById('levelXp').textContent = `${xp} XP`;
+
+      const progressBar = document.getElementById('levelProgressBar');
+      const levelDesc = document.getElementById('levelDesc');
+
+      if (currentLevel.level === 5) {
+        progressBar.style.width = '100%';
+        levelDesc.innerHTML = `<span class="level-complete">🎉 최고 레벨 도달! 나만의 정원이 멋지게 성장 완료되었습니다.</span>`;
+      } else {
+        const nextLevel = LEVELS[currentLevel.level];
+        const needed = nextLevel.min - xp;
+        const stepProgress = ((xp - currentLevel.min) / (nextLevel.min - currentLevel.min)) * 100;
+        progressBar.style.width = `${Math.max(0, Math.min(100, stepProgress))}%`;
+        levelDesc.textContent = `다음 레벨(Lv.${nextLevel.level} ${nextLevel.name})까지 ${needed} XP 남았어요.`;
+      }
+
+      // 통계 숫자 업데이트
+      document.getElementById('statDays').textContent = `${stats.studyDays}일`;
+      document.getElementById('statTime').textContent = formatMinutes(stats.totalTime);
+      document.getElementById('statCurrentStreak').textContent = `${stats.currentStreak}일`;
+      document.getElementById('statLongestStreak').textContent = `${stats.longestStreak}일`;
+      document.getElementById('statCount').textContent = `${stats.totalCount}개`;
+
+      // 분야별 막대그래프
+      const maxCatTime = Math.max(1, ...Object.values(stats.categoryMinutes));
+      const chartEl = document.getElementById('categoryChart');
+      chartEl.innerHTML = CATEGORIES.map(cat => {
+        const mins = stats.categoryMinutes[cat] || 0;
+        const widthPct = mins === 0 ? 0 : Math.max(4, Math.round((mins / maxCatTime) * 100));
+        return `
+          <div class="bar-row">
+            <div>${escapeHtml(cat)}</div>
+            <div class="bar-track">
+              <div class="bar-fill" style="width:${widthPct}%; background:${CATEGORY_COLORS[cat]};"></div>
+            </div>
+            <div class="bar-time">${formatMinutes(mins)}</div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // ===== 캘린더 렌더링 =====
+    function getGrassLevel(minutes) {
+      if (!minutes || minutes <= 0) return 0;
+      if (minutes <= 30) return 1;
+      if (minutes <= 60) return 2;
+      if (minutes <= 120) return 3;
+      return 4;
+    }
+
+    function renderCalendar(dateMinutesMap) {
+      document.getElementById('calendarMonthLabel').textContent = `${currentYear}년 ${currentMonth + 1}월`;
+      const grid = document.getElementById('calendarGrid');
+      const firstDay = new Date(currentYear, currentMonth, 1).getDay(); // 0: 일요일
+      const lastDate = new Date(currentYear, currentMonth + 1, 0).getDate();
+      const todayStr = getTodayString();
+
+      let html = '';
+
+      // 앞쪽 빈 칸
+      for (let i = 0; i < firstDay; i++) {
+        html += `<div class="cal-cell empty"></div>`;
+      }
+
+      // 날짜 칸
+      for (let day = 1; day <= lastDate; day++) {
+        const mStr = String(currentMonth + 1).padStart(2, '0');
+        const dStr = String(day).padStart(2, '0');
+        const dateStr = `${currentYear}-${mStr}-${dStr}`;
+        const mins = dateMinutesMap[dateStr] || 0;
+        const level = getGrassLevel(mins);
+        const isToday = dateStr === todayStr ? 'today' : '';
+        const isSelected = dateStr === selectedCalDate ? 'selected' : '';
+
+        html += `
+          <div class="cal-cell level-${level} ${isToday} ${isSelected}" data-date="${dateStr}" title="${dateStr} · ${mins}분 학습">
+            <span>${day}</span>
+            ${mins > 0 ? `<span class="cal-min">${mins}분</span>` : ''}
+          </div>
+        `;
+      }
+
+      grid.innerHTML = html;
+
+      // 날짜 클릭 이벤트 연결
+      grid.querySelectorAll('.cal-cell[data-date]').forEach(cell => {
+        cell.addEventListener('click', () => {
+          const clickedDate = cell.dataset.date;
+          selectedCalDate = selectedCalDate === clickedDate ? null : clickedDate;
+          renderCalendar(dateMinutesMap);
+          renderSelectedDatePanel();
+        });
+      });
+    }
+
+    function renderSelectedDatePanel() {
+      const panel = document.getElementById('selectedDatePanel');
+      if (!selectedCalDate) {
+        panel.style.display = 'none';
+        return;
+      }
+
+      const dayRecords = records.filter(r => r.date === selectedCalDate);
+      panel.style.display = 'block';
+
+      if (dayRecords.length === 0) {
+        panel.innerHTML = `
+          <h4>📅 ${selectedCalDate} 학습 기록</h4>
+          <p style="font-size:0.88rem; color:var(--text-sub);">이 날짜에는 저장된 학습 기록이 없습니다.</p>
+        `;
+        return;
+      }
+
+      const totalDayMins = dayRecords.reduce((sum, r) => sum + r.time, 0);
+      panel.innerHTML = `
+        <h4>📅 ${selectedCalDate} 학습 기록 (총 ${formatMinutes(totalDayMins)})</h4>
+        ${dayRecords.map(r => `
+          <div class="selected-date-item" data-id="${escapeHtml(r.id)}">
+            <div>
+              <span class="badge ${CATEGORY_BADGES[r.category] || 'badge-etc'}">${escapeHtml(r.category)}</span>
+              <strong style="margin-left:6px;">${escapeHtml(r.topic)}</strong>
+            </div>
+            <span style="color:var(--text-sub); font-size:0.82rem;">${formatMinutes(r.time)}</span>
+          </div>
+        `).join('')}
+      `;
+
+      panel.querySelectorAll('.selected-date-item').forEach(item => {
+        item.addEventListener('click', () => openDetailModal(item.dataset.id));
+      });
+    }
+
+    // ===== 학습 기록 목록 렌더링 =====
+    function renderRecordList() {
+      const listEl = document.getElementById('recordList');
+      const filterDate = document.getElementById('filterDate').value;
+      const filterCategory = document.getElementById('filterCategory').value;
+
+      // 최신 날짜 순, 같은 날짜면 최신 등록 순 정렬
+      let filtered = [...records].sort((a, b) => {
+        if (b.date !== a.date) return b.date.localeCompare(a.date);
+        return (b.createdAt || 0) - (a.createdAt || 0);
+      });
+
+      if (filterDate) {
+        filtered = filtered.filter(r => r.date === filterDate);
+      }
+      if (filterCategory !== 'all') {
+        filtered = filtered.filter(r => r.category === filterCategory);
+      }
+
+      if (filtered.length === 0) {
+        listEl.innerHTML = `<div class="empty-state">표시할 학습 기록이 없습니다. 오늘의 학습을 기록해 정원을 채워 보세요! 🌱</div>`;
+        return;
+      }
+
+      listEl.innerHTML = filtered.map(r => `
+        <div class="record-item" data-id="${escapeHtml(r.id)}">
+          <div class="record-main">
+            <div class="record-meta">
+              <span>${escapeHtml(r.date)}</span>
+              <span class="badge ${CATEGORY_BADGES[r.category] || 'badge-etc'}">${escapeHtml(r.category)}</span>
+              <span>⏱ ${formatMinutes(r.time)}</span>
+              <span>⭐ 이해도 ${r.rating}/5</span>
+            </div>
+            <div class="record-topic">${escapeHtml(r.topic)}</div>
+          </div>
+          <div class="record-actions">
+            <button type="button" class="btn-secondary btn-sm btn-edit" data-id="${escapeHtml(r.id)}">수정</button>
+            <button type="button" class="btn-danger btn-sm btn-delete" data-id="${escapeHtml(r.id)}">삭제</button>
+          </div>
+        </div>
+      `).join('');
+
+      // 카드 클릭 → 상세 모달
+      listEl.querySelectorAll('.record-item').forEach(item => {
+        item.addEventListener('click', () => openDetailModal(item.dataset.id));
+      });
+
+      // 수정 버튼
+      listEl.querySelectorAll('.btn-edit').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          startEditRecord(btn.dataset.id);
+        });
+      });
+
+      // 삭제 버튼
+      listEl.querySelectorAll('.btn-delete').forEach(btn => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          deleteRecord(btn.dataset.id);
+        });
+      });
+    }
+
+    // ===== 전체 화면 일괄 업데이트 =====
+    function renderAll() {
+      const stats = calculateStats();
+      renderDashboard(stats);
+      renderCalendar(stats.dateMinutesMap);
+      renderSelectedDatePanel();
+      renderRecordList();
+    }
+
+    // ===== 상세 모달 열기 / 닫기 =====
+    function openDetailModal(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+
+      document.getElementById('modalTopic').textContent = rec.topic;
+      document.getElementById('modalMeta').textContent = `${rec.date} · ${rec.category} · ${formatMinutes(rec.time)} · 이해도 ${rec.rating}/5`;
+      document.getElementById('modalBody').innerHTML = `
+        <div class="detail-row">
+          <div class="detail-label">오늘 새롭게 배운 내용</div>
+          <div class="detail-content">${escapeHtml(rec.learned)}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">어려웠던 점 또는 궁금한 점</div>
+          <div class="detail-content">${escapeHtml(rec.difficult || '작성된 내용이 없습니다.')}</div>
+        </div>
+        <div class="detail-row">
+          <div class="detail-label">내일의 학습 목표</div>
+          <div class="detail-content">${escapeHtml(rec.goal || '작성된 내용이 없습니다.')}</div>
+        </div>
+      `;
+      document.getElementById('detailModal').classList.add('open');
+    }
+
+    function closeDetailModal() {
+      document.getElementById('detailModal').classList.remove('open');
+    }
+
+    // ===== 이해도 버튼 선택 =====
+    function setRating(val) {
+      document.getElementById('inputRating').value = String(val);
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        btn.classList.toggle('active', Number(btn.dataset.val) === Number(val));
+      });
+    }
+
+    // ===== 폼 초기화 =====
+    function resetForm() {
+      editingId = null;
+      document.getElementById('studyForm').reset();
+      document.getElementById('inputDate').value = getTodayString();
+      document.getElementById('inputCategory').value = 'sw 기초';
+      setRating(3);
+      document.getElementById('editBadge').style.display = 'none';
+      document.getElementById('submitBtn').textContent = '🌱 학습 기록 저장';
+      document.getElementById('cancelEditBtn').style.display = 'none';
+    }
+
+    // ===== 기록 수정 시작 =====
+    function startEditRecord(id) {
+      const rec = records.find(r => r.id === id);
+      if (!rec) return;
+
+      editingId = id;
+      document.getElementById('inputDate').value = rec.date;
+      document.getElementById('inputCategory').value = rec.category;
+      document.getElementById('inputTopic').value = rec.topic;
+      document.getElementById('inputTime').value = rec.time;
+      document.getElementById('inputLearned').value = rec.learned;
+      document.getElementById('inputDifficult').value = rec.difficult || '';
+      document.getElementById('inputGoal').value = rec.goal || '';
+      setRating(rec.rating);
+
+      document.getElementById('editBadge').style.display = 'inline-block';
+      document.getElementById('submitBtn').textContent = '✅ 수정 내용 저장';
+      document.getElementById('cancelEditBtn').style.display = 'inline-flex';
+      document.getElementById('formCard').scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+
+    // ===== 기록 삭제 =====
+    function deleteRecord(id) {
+      const ok = confirm('이 학습 기록을 정말 삭제하시겠습니까?');
+      if (!ok) return;
+
+      records = records.filter(r => r.id !== id);
+      if (editingId === id) resetForm();
+      saveRecords();
+      renderAll();
+      showToast('학습 기록이 삭제되었습니다.');
+    }
+
+    // ===== JSON 백업 =====
+    function exportJson() {
+      const dataStr = JSON.stringify(records, null, 2);
+      const blob = new Blob([dataStr], { type: 'application/json' });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement('a');
+      a.href = url;
+      a.download = `my_study_garden_backup_${getTodayString()}.json`;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast('백업 JSON 파일이 다운로드되었습니다.');
+    }
+
+    // ===== JSON 복원 (형식 검증 포함) =====
+    function isValidRecord(item) {
+      return (
+        item &&
+        typeof item === 'object' &&
+        typeof item.date === 'string' &&
+        /^\d{4}-\d{2}-\d{2}$/.test(item.date) &&
+        typeof item.category === 'string' &&
+        CATEGORIES.includes(item.category) &&
+        typeof item.topic === 'string' &&
+        item.topic.trim().length > 0 &&
+        Number.isInteger(item.time) &&
+        item.time >= 1 &&
+        typeof item.learned === 'string' &&
+        item.learned.trim().length > 0 &&
+        Number.isInteger(item.rating) &&
+        item.rating >= 1 &&
+        item.rating <= 5
+      );
+    }
+
+    function importJson(file) {
+      const reader = new FileReader();
+      reader.onload = () => {
+        try {
+          const parsed = JSON.parse(reader.result);
+          if (!Array.isArray(parsed) || !parsed.every(isValidRecord)) {
+            alert('백업 파일의 형식이 올바르지 않습니다. My Study Garden에서 백업한 JSON 파일인지 확인해 주세요.');
+            return;
+          }
+
+          // ID가 누락된 항목이 있을 경우 보완
+          records = parsed.map((item, idx) => ({
+            id: typeof item.id === 'string' && item.id ? item.id : `restored_${Date.now()}_${idx}`,
+            date: item.date,
+            category: item.category,
+            topic: item.topic.trim(),
+            time: item.time,
+            learned: item.learned.trim(),
+            difficult: typeof item.difficult === 'string' ? item.difficult.trim() : '',
+            rating: item.rating,
+            goal: typeof item.goal === 'string' ? item.goal.trim() : '',
+            createdAt: typeof item.createdAt === 'number' ? item.createdAt : Date.now() + idx
+          }));
+
+          saveRecords();
+          renderAll();
+          showToast(`총 ${records.length}개의 학습 기록을 복원했습니다!`);
+        } catch (err) {
+          alert('JSON 파일을 읽는 중 오류가 발생했습니다. 파일 형식이 올바르지 않습니다.');
+        }
+      };
+      reader.readAsText(file, 'utf-8');
+    }
+
+    // ===== 이벤트 등록 =====
+    function bindEvents() {
+      // 이해도 버튼 클릭
+      document.querySelectorAll('.rating-btn').forEach(btn => {
+        btn.addEventListener('click', () => setRating(btn.dataset.val));
+      });
+
+      // 폼 제출 (추가 / 수정)
+      document.getElementById('studyForm').addEventListener('submit', (e) => {
+        e.preventDefault();
+
+        const date = document.getElementById('inputDate').value.trim();
+        const category = document.getElementById('inputCategory').value;
+        const topic = document.getElementById('inputTopic').value.trim();
+        const timeRaw = document.getElementById('inputTime').value.trim();
+        const learned = document.getElementById('inputLearned').value.trim();
+        const difficult = document.getElementById('inputDifficult').value.trim();
+        const rating = Number(document.getElementById('inputRating').value);
+        const goal = document.getElementById('inputGoal').value.trim();
+
+        // 필수 항목 검증
+        if (!date || !category || !topic || !timeRaw || !learned) {
+          alert('필수 입력 항목(날짜, 학습 분야, 학습 주제, 학습시간, 새롭게 배운 내용)을 모두 입력해 주세요.');
+          return;
+        }
+
+        // 학습시간 정수(1 이상) 검증
+        const time = Number(timeRaw);
+        if (!Number.isInteger(time) || time < 1) {
+          alert('학습시간은 1 이상의 정수(분 단위)만 입력할 수 있습니다.');
+          return;
+        }
+
+        if (editingId) {
+          const idx = records.findIndex(r => r.id === editingId);
+          if (idx !== -1) {
+            records[idx] = {
+              ...records[idx],
+              date,
+              category,
+              topic,
+              time,
+              learned,
+              difficult,
+              rating,
+              goal
+            };
+          }
+          saveRecords();
+          resetForm();
+          renderAll();
+          showToast('학습 기록이 수정되었습니다!');
+        } else {
+          const newRecord = {
+            id: `rec_${Date.now()}_${Math.random().toString(36).slice(2, 7)}`,
+            date,
+            category,
+            topic,
+            time,
+            learned,
+            difficult,
+            rating,
+            goal,
+            createdAt: Date.now()
+          };
+          records.push(newRecord);
+          saveRecords();
+
+          // 저장한 날짜의 달로 캘린더 이동
+          const [y, m] = date.split('-').map(Number);
+          currentYear = y;
+          currentMonth = m - 1;
+          selectedCalDate = date;
+
+          resetForm();
+          renderAll();
+
+          const cheer = CHEER_MESSAGES[Math.floor(Math.random() * CHEER_MESSAGES.length)];
+          showToast(cheer);
+        }
+      });
+
+      // 수정 취소
+      document.getElementById('cancelEditBtn').addEventListener('click', resetForm);
+
+      // 캘린더 월 이동
+      document.getElementById('prevMonthBtn').addEventListener('click', () => {
+        currentMonth--;
+        if (currentMonth < 0) {
+          currentMonth = 11;
+          currentYear--;
+        }
+        renderCalendar(calculateStats().dateMinutesMap);
+      });
+
+      document.getElementById('nextMonthBtn').addEventListener('click', () => {
+        currentMonth++;
+        if (currentMonth > 11) {
+          currentMonth = 0;
+          currentYear++;
+        }
+        renderCalendar(calculateStats().dateMinutesMap);
+      });
+
+      // 필터 이벤트
+      document.getElementById('filterDate').addEventListener('input', renderRecordList);
+      document.getElementById('filterCategory').addEventListener('change', renderRecordList);
+      document.getElementById('resetFilterBtn').addEventListener('click', () => {
+        document.getElementById('filterDate').value = '';
+        document.getElementById('filterCategory').value = 'all';
+        renderRecordList();
+      });
+
+      // 상세 모달 닫기
+      document.getElementById('closeModalBtn').addEventListener('click', closeDetailModal);
+      document.getElementById('detailModal').addEventListener('click', (e) => {
+        if (e.target.id === 'detailModal') closeDetailModal();
+      });
+
+      // 백업 & 복원
+      document.getElementById('exportBtn').addEventListener('click', exportJson);
+      document.getElementById('importFile').addEventListener('change', (e) => {
+        const file = e.target.files[0];
+        if (file) importJson(file);
+        e.target.value = ''; // 같은 파일 재선택 허용
+      });
+    }
+
+    // ===== 초기화 =====
+    function init() {
+      loadRecords();
+      document.getElementById('inputDate').value = getTodayString();
+      bindEvents();
+      renderAll();
+    }
+
+    init();
+  </script>
+</body>
+</html>
